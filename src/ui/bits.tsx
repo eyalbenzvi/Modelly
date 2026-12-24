@@ -144,7 +144,8 @@ export const useToasts = create<{ list: Toast[]; push(text: string, action?: Toa
   push: (text, action) => {
     const id = Date.now() + Math.random();
     set((s) => ({ list: [...s.list.filter((t) => t.text !== text).slice(-1), { id, text, action }] }));
-    setTimeout(() => set((s) => ({ list: s.list.filter((t) => t.id !== id) })), 5200);
+    // A message with a button needs time to be read and reached, also on a slow phone.
+    setTimeout(() => set((s) => ({ list: s.list.filter((t) => t.id !== id) })), action ? 14_000 : 5200);
   },
   drop: (id) => set((s) => ({ list: s.list.filter((t) => t.id !== id) })),
 }));
