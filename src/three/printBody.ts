@@ -36,6 +36,10 @@ export class PrintBody {
   private readonly inset = { value: 1 };
   private readonly caps: { wall: ReturnType<typeof capMaterial>; infill: ReturnType<typeof capMaterial>; meshes: THREE.Object3D[]; planes: THREE.Mesh[] }[] = [];
   private readonly box = new THREE.Box3();
+  private marks: THREE.Mesh | null = null;
+  private markLines: THREE.LineSegments | null = null;
+  private readonly markMaterial = new THREE.MeshBasicMaterial({ color: "#d3122a", side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2, toneMapped: false });
+  private readonly lineMaterial = new THREE.LineBasicMaterial({ color: "#d3122a", depthTest: false, toneMapped: false });
   private readonly disposables: { dispose(): void }[] = [];
 
   constructor(mesh: MeshData, accent: MeshData | null) {
@@ -139,7 +143,30 @@ export class PrintBody {
     });
   }
 
+  /** Paint problem areas red: triangles (3 points each) and line segments, in file coordinates. */
+  setMarks(triangles: Float32Array | null, lines: Float32Array | null) {
+    this.marks?.geometry.dispose();
+    this.markLines?.geometry.dispose();
+    for (const m of [this.marks, this.markLines]) if (m) this.pose.remove(m);
+    this.marks = this.markLines = null;
+    const points = (a: Float32Array) => new THREE.BufferGeometry().setAttribute("position", new THREE.BufferAttribute(a, 3));
+    if (triangles?.length) {
+      this.marks = new THREE.Mesh(points(triangles), this.markMaterial);
+      this.marks.renderOrder = 5;
+      this.pose.add(this.marks);
+    }
+    if (lines?.length) {
+      // Edges hide inside the body, so they are drawn through it.
+      this.markLines = new THREE.LineSegments(points(lines), this.lineMaterial);
+      this.markLines.renderOrder = 6;
+      this.pose.add(this.markLines);
+    }
+  }
+
   dispose() {
+    this.setMarks(null, null);
+    this.markMaterial.dispose();
+    this.lineMaterial.dispose();
     for (const b of this.bodies) {
       disposeBody(b.geo);
       b.mat.dispose();

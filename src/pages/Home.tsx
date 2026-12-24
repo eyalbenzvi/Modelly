@@ -161,7 +161,7 @@ function Strata() {
   );
 }
 
-const PICKS = ["planter", "headphones", "whale", "pencup", "knob", "vase", "dino", "phone"];
+const PICKS = ["planter", "headphones", "octopus", "drillstand", "gclamp", "vase", "robot", "phone"];
 
 export default function Home() {
   useTitle("הדפסה בתלת־ממד לפי הזמנה");

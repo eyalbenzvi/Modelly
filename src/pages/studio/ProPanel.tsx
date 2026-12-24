@@ -182,7 +182,7 @@ export function ProPanel({ source, stats, config, q, findings, setScale, maxScal
           {findings.map((f) => (
             <li key={f.id} className={f.level}>
               <Icon name={f.level === "ok" ? "check" : f.level === "warn" ? "warn" : "stop"} />
-              <div><b>{f.title}</b><p>{f.detail}</p></div>
+              <div><b>{f.tech.title}</b><p>{f.tech.detail}</p></div>
             </li>
           ))}
           {stats.warnings.map((w) => <li key={w} className="ok"><Icon name="check" /><div><p>{w}</p></div></li>)}

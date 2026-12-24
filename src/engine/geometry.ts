@@ -184,6 +184,46 @@ export function sampleThinnest(mesh: MeshData, maxSamples = 1600): number {
   return hits[hits.length - 1].d;
 }
 
+/**
+ * What the viewer paints red when someone asks "where?": wall thickness behind
+ * every triangle (NaN where not sampled) and the edges that are not closed.
+ */
+export interface Marks {
+  thickness: Float32Array;
+  openEdges: Float32Array;
+}
+
+function measureMarks(mesh: MeshData, watertight: boolean, budget = 60_000): Marks {
+  const tris = triangleAccessors(mesh);
+  const bvh = new MeshBvh(mesh);
+  const thickness = new Float32Array(tris.count).fill(NaN);
+  const step = Math.max(1, Math.ceil(tris.count / budget));
+  for (let t = 0; t < tris.count; t += step) {
+    const [nx, ny, nz] = tris.normal(t);
+    if (nx === 0 && ny === 0 && nz === 0) continue;
+    const [x, y, z] = tris.centroid(t);
+    const hit = bvh.raycastClosest({ x: x - nx * 0.01, y: y - ny * 0.01, z: z - nz * 0.01 }, { x: -nx, y: -ny, z: -nz });
+    if (hit) thickness[t] = hit.distance + 0.01;
+  }
+  const open: number[] = [];
+  if (!watertight) {
+    const { indices, positions } = mesh;
+    const uses = new Map<string, number>();
+    for (let i = 0; i < indices.length; i += 3) {
+      for (let k = 0; k < 3; k++) {
+        const a = indices[i + k], b = indices[i + ((k + 1) % 3)];
+        const key = a < b ? `${a},${b}` : `${b},${a}`;
+        uses.set(key, (uses.get(key) ?? 0) + 1);
+      }
+    }
+    for (const [key, n] of uses) {
+      if (n === 2) continue;
+      for (const v of key.split(",")) open.push(...positions.subarray(Number(v) * 3, Number(v) * 3 + 3));
+    }
+  }
+  return { thickness, openEdges: new Float32Array(open) };
+}
+
 const ROTATIONS = [
   { xDeg: 0, yDeg: 0, zDeg: 0 },
   { xDeg: 90, yDeg: 0, zDeg: 0 },
@@ -216,6 +256,8 @@ export interface LoadedModel {
   mesh: MeshData;
   accent: MeshData | null;
   stats: GeometryStats;
+  /** Uploads only; missing on files stored before this existed. */
+  marks?: Marks;
 }
 
 export function analyzeModel(
@@ -253,6 +295,7 @@ export function analyzeModel(
     mesh: shifted(fixed.mesh, ...offset),
     accent: fixedAccent ? shifted(fixedAccent.mesh, ...offset) : null,
     stats,
+    marks: options.designedPose || accentSource ? undefined : measureMarks(whole, stats.watertight),
   };
 }
 

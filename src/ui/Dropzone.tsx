@@ -2,6 +2,7 @@ import { useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { SAMPLES } from "../data/products";
 import { ACCEPTED, MAX_FILE_MB } from "../engine/geometry";
+import { explainFailure, type Failure } from "../engine/diagnostics";
 import { importFile } from "../engine/models";
 import { useStudio } from "../state/studio";
 import { Icon, Num } from "./bits";
@@ -10,7 +11,7 @@ export function useImport() {
   const navigate = useNavigate();
   const addUpload = useStudio((s) => s.addUpload);
   const [busy, setBusy] = useState<string | null>(null);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<(Failure & { file: string }) | null>(null);
   const take = async (file: File | undefined) => {
     if (!file || busy) return;
     setError(null);
@@ -20,12 +21,25 @@ export function useImport() {
       addUpload(source, name, model.stats);
       navigate(`/studio/${source}`);
     } catch (e) {
-      setError((e as Error).message);
+      setError({ ...explainFailure(file.name, (e as Error).message), file: file.name });
     } finally {
       setBusy(null);
     }
   };
-  return { busy, error, take };
+  return { busy, error, take, clear: () => setError(null) };
+}
+
+/** A file that did not open: what it is and how to get one that does. */
+export function ImportFailure({ failure, onClose }: { failure: Failure & { file: string }; onClose?: () => void }) {
+  return (
+    <div className="issue stop failure" role="alert">
+      <div className="issue-head"><Icon name="stop" /><h3>{failure.title}</h3></div>
+      <p className="issue-file"><bdi>{failure.file}</bdi></p>
+      <b>מה עושים</b>
+      <ol>{failure.steps.map((s) => <li key={s}>{s}</li>)}</ol>
+      {onClose && <button type="button" className="btn small" onClick={onClose}>הבנתי</button>}
+    </div>
+  );
 }
 
 export function Dropzone({ compact }: { compact?: boolean }) {
@@ -54,7 +68,7 @@ export function Dropzone({ compact }: { compact?: boolean }) {
         </button>
         <input ref={input} type="file" accept={ACCEPTED.join(",")} hidden onChange={(e) => { void take(e.target.files?.[0]); e.target.value = ""; }} />
       </div>
-      {error && <p className="field-error" role="alert"><Icon name="stop" size={18} /> {error}</p>}
+      {error && <ImportFailure failure={error} />}
       <div className="samples">
         <span>אין לכם קובץ? נסו דגם לדוגמה:</span>
         {SAMPLES.map((s) => (

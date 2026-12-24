@@ -156,3 +156,46 @@
   .buy-total .num { font-size: 1.7rem; }
   .buy .btn.big { min-height: 52px; padding: 0 22px; }
 }
+
+/* --------------------------------------------------------------- checkup */
+.checkup { margin: 0 26px 28px; display: grid; gap: 12px; border-radius: 20px; padding: 16px; background: var(--peach); scroll-margin-top: 12px; }
+.checkup.ok { background: #e4efe8; }
+.checkup-head { display: flex; gap: 11px; }
+.checkup-head > svg { flex: none; margin-top: 3px; }
+.checkup.stop .checkup-head > svg { color: var(--stop); }
+.checkup.warn .checkup-head > svg { color: var(--amber); }
+.checkup.ok .checkup-head > svg { color: var(--pine); }
+.checkup h2 { font-size: 1.28rem; line-height: 1.25; }
+.issue { background: var(--card); border-radius: 14px; padding: 15px 16px; display: grid; gap: 10px; }
+.issue-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.issue-head h3 { font: 600 1.12rem/1.35 var(--display); }
+.issue p { font-size: 0.98rem; line-height: 1.5; }
+.issue .chip-btn { flex: none; min-height: 40px; }
+.fixes { display: grid; gap: 7px; }
+.fix { display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: start; width: 100%; min-height: 48px; padding: 10px 13px; border: 1.5px solid var(--edge-strong); border-radius: 12px; background: var(--card); transition: background 0.16s; }
+.fix:hover { background: var(--peach); }
+.fix.best { border: 2px solid var(--ink); }
+.fix b { font-weight: 600; }
+.fix em { font-style: normal; font-size: 0.82rem; font-weight: 600; background: var(--ink); color: #fff; border-radius: 6px; padding: 2px 7px; margin-inline-start: 8px; white-space: nowrap; }
+.fix small { display: block; color: var(--ink-2); font-size: 0.9rem; line-height: 1.4; }
+.fix > .num { flex: none; font-weight: 500; }
+.fix.keep { border-style: dashed; }
+.checkup details summary { cursor: pointer; font-weight: 500; padding: 7px 0; text-decoration: underline; text-underline-offset: 4px; }
+.checkup details ol, .failure ol { padding-inline-start: 20px; display: grid; gap: 5px; font-size: 0.96rem; line-height: 1.5; list-style: decimal; }
+.checked ul { display: grid; gap: 10px; padding-top: 6px; }
+.checked li { display: flex; gap: 9px; }
+.checked li > svg { flex: none; margin-top: 3px; color: var(--pine); }
+.checked b { font-weight: 600; }
+.checked p { font-size: 0.94rem; color: var(--ink-2); line-height: 1.45; }
+.failure { border: 2px solid var(--stop); justify-items: start; }
+.failure .issue-head { justify-content: flex-start; }
+.failure .issue-head svg { flex: none; color: var(--stop); margin-top: 2px; }
+.failure .issue-file { color: var(--ink-2); overflow-wrap: anywhere; }
+.panel > .failure { margin: 0 26px 18px; }
+.stage-mark { position: absolute; top: 14px; inset-inline-start: 14px; z-index: 3; background: var(--card); border-radius: 12px; padding: 8px 14px; font-size: 0.95rem; display: flex; align-items: center; gap: 9px; }
+.stage-mark i { width: 13px; height: 13px; border-radius: 4px; background: #d3122a; }
+@media (max-width: 960px) {
+  .checkup, .panel > .failure { margin-inline: var(--gutter); }
+  /* Clear the header and the model, which stay pinned on top. */
+  .checkup { scroll-margin-top: calc(var(--top) + max(40svh, 270px) + 12px); }
+}

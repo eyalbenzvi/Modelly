@@ -17,11 +17,16 @@ interface StudioState {
   configs: Record<string, PrintConfig>;
   /** Colours the customer actually chose, before material limits. */
   wanted: Record<string, Wanted>;
+  /** Warnings the customer chose to live with, per model. */
+  accepted: Record<string, string[]>;
   uploads: { id: string; name: string; dims: string; at: number }[];
   setMode(mode: Mode): void;
   ensure(source: string, stats: GeometryStats): void;
   replace(source: string, config: PrintConfig): void;
   patch(source: string, patch: Partial<PrintConfig>): void;
+  /** Write a finished config without touching the remembered colours. */
+  apply(source: string, config: PrintConfig): void;
+  accept(source: string, finding: string, on: boolean): void;
   purpose(source: string, id: PurposeId, stats: GeometryStats): void;
   tech(source: string, id: TechId): void;
   material(source: string, id: MaterialId): void;
@@ -49,6 +54,7 @@ export const useStudio = create<StudioState>()(
         mode: "simple",
         configs: {},
         wanted: {},
+        accepted: {},
         uploads: [],
         setMode: (mode) => set({ mode }),
         ensure: (source, stats) => {
@@ -66,6 +72,12 @@ export const useStudio = create<StudioState>()(
             accent: patch.accent !== undefined ? patch.accent : w.accent,
           });
         },
+        apply: (source, config) => write(source, normalize(config)),
+        accept: (source, finding, on) =>
+          set((s) => {
+            const rest = (s.accepted[source] ?? []).filter((f) => f !== finding);
+            return { accepted: { ...s.accepted, [source]: on ? [...rest, finding] : rest } };
+          }),
         purpose: (source, id, stats) => write(source, applyPurpose(current(source), id, stats, wish(source))),
         tech: (source, id) => write(source, switchTech(current(source), id, wish(source))),
         material: (source, id) => write(source, switchMaterial(current(source), id, wish(source))),

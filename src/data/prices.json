@@ -94,5 +94,1013 @@
       40,
       84
     ]
+  },
+  "bowl": {
+    "from": 38,
+    "dims": [
+      169,
+      169,
+      58
+    ]
+  },
+  "candle": {
+    "from": 36,
+    "dims": [
+      88,
+      88,
+      49
+    ]
+  },
+  "lampshade": {
+    "from": 53,
+    "dims": [
+      151,
+      151,
+      118
+    ]
+  },
+  "doorstop": {
+    "from": 29,
+    "dims": [
+      42,
+      116,
+      35
+    ]
+  },
+  "coaster": {
+    "from": 35,
+    "dims": [
+      98,
+      98,
+      7
+    ]
+  },
+  "soapdish": {
+    "from": 31,
+    "dims": [
+      124,
+      86,
+      20
+    ]
+  },
+  "toothbrush": {
+    "from": 45,
+    "dims": [
+      116,
+      50,
+      86
+    ]
+  },
+  "keyrack": {
+    "from": 31,
+    "dims": [
+      190,
+      28,
+      52
+    ]
+  },
+  "bookend": {
+    "from": 43,
+    "dims": [
+      110,
+      104,
+      150
+    ]
+  },
+  "lantern": {
+    "from": 35,
+    "dims": [
+      78,
+      78,
+      96
+    ]
+  },
+  "eggcup": {
+    "from": 25,
+    "dims": [
+      51,
+      51,
+      48
+    ]
+  },
+  "napkins": {
+    "from": 39,
+    "dims": [
+      132,
+      52,
+      104
+    ]
+  },
+  "spoonrest": {
+    "from": 26,
+    "dims": [
+      84,
+      152,
+      13
+    ]
+  },
+  "trivet": {
+    "from": 31,
+    "dims": [
+      168,
+      168,
+      9
+    ]
+  },
+  "cutterstar": {
+    "from": 23,
+    "dims": [
+      78,
+      75,
+      17
+    ]
+  },
+  "cutterheart": {
+    "from": 23,
+    "dims": [
+      82,
+      72,
+      17
+    ]
+  },
+  "funnel": {
+    "from": 31,
+    "dims": [
+      112,
+      101,
+      90
+    ]
+  },
+  "juicer": {
+    "from": 31,
+    "dims": [
+      104,
+      115,
+      50
+    ]
+  },
+  "scoops": {
+    "from": 34,
+    "dims": [
+      115,
+      120,
+      26
+    ]
+  },
+  "stopper": {
+    "from": 39,
+    "dims": [
+      39,
+      39,
+      58
+    ]
+  },
+  "plantlabels": {
+    "from": 33,
+    "dims": [
+      160,
+      104,
+      3
+    ]
+  },
+  "hangingpot": {
+    "from": 36,
+    "dims": [
+      112,
+      107,
+      72
+    ]
+  },
+  "spike": {
+    "from": 32,
+    "dims": [
+      38,
+      38,
+      104
+    ]
+  },
+  "flutedpot": {
+    "from": 62,
+    "dims": [
+      116,
+      116,
+      91
+    ]
+  },
+  "birdfeeder": {
+    "from": 70,
+    "dims": [
+      142,
+      142,
+      132
+    ]
+  },
+  "seedtray": {
+    "from": 49,
+    "dims": [
+      156,
+      106,
+      53
+    ]
+  },
+  "laptop": {
+    "from": 53,
+    "dims": [
+      112,
+      198,
+      71
+    ]
+  },
+  "cardholder": {
+    "from": 45,
+    "dims": [
+      106,
+      60,
+      40
+    ]
+  },
+  "tray": {
+    "from": 48,
+    "dims": [
+      210,
+      130,
+      26
+    ]
+  },
+  "gamepad": {
+    "from": 61,
+    "dims": [
+      104,
+      96,
+      110
+    ]
+  },
+  "tablet": {
+    "from": 43,
+    "dims": [
+      118,
+      132,
+      129
+    ]
+  },
+  "clamphook": {
+    "from": 50,
+    "dims": [
+      75,
+      70,
+      68
+    ]
+  },
+  "lidbox": {
+    "from": 44,
+    "dims": [
+      92,
+      146,
+      46
+    ]
+  },
+  "pentower": {
+    "from": 39,
+    "dims": [
+      88,
+      78,
+      92
+    ]
+  },
+  "watchstand": {
+    "from": 44,
+    "dims": [
+      66,
+      80,
+      64
+    ]
+  },
+  "herringbone": {
+    "from": 30,
+    "dims": [
+      62,
+      62,
+      24
+    ]
+  },
+  "pulley": {
+    "from": 29,
+    "dims": [
+      60,
+      60,
+      20
+    ]
+  },
+  "spacers": {
+    "from": 29,
+    "dims": [
+      104,
+      86,
+      14
+    ]
+  },
+  "furniturefoot": {
+    "from": 27,
+    "dims": [
+      54,
+      54,
+      52
+    ]
+  },
+  "pipeclamp": {
+    "from": 26,
+    "dims": [
+      78,
+      20,
+      36
+    ]
+  },
+  "grommet": {
+    "from": 39,
+    "dims": [
+      138,
+      78,
+      24
+    ]
+  },
+  "starknob": {
+    "from": 27,
+    "dims": [
+      55,
+      49,
+      24
+    ]
+  },
+  "handle": {
+    "from": 30,
+    "dims": [
+      148,
+      20,
+      37
+    ]
+  },
+  "hinge": {
+    "from": 40,
+    "dims": [
+      78,
+      89,
+      12
+    ]
+  },
+  "cornerguard": {
+    "from": 33,
+    "dims": [
+      84,
+      84,
+      36
+    ]
+  },
+  "dice": {
+    "from": 37,
+    "dims": [
+      54,
+      54,
+      54
+    ]
+  },
+  "chess": {
+    "from": 31,
+    "dims": [
+      102,
+      63,
+      76
+    ]
+  },
+  "tictactoe": {
+    "from": 45,
+    "dims": [
+      128,
+      128,
+      10
+    ]
+  },
+  "tangram": {
+    "from": 44,
+    "dims": [
+      135,
+      135,
+      7
+    ]
+  },
+  "dreidel": {
+    "from": 34,
+    "dims": [
+      35,
+      35,
+      84
+    ]
+  },
+  "rocket": {
+    "from": 43,
+    "dims": [
+      78,
+      67,
+      117
+    ]
+  },
+  "car": {
+    "from": 41,
+    "dims": [
+      55,
+      104,
+      46
+    ]
+  },
+  "castle": {
+    "from": 36,
+    "dims": [
+      70,
+      70,
+      104
+    ]
+  },
+  "cat": {
+    "from": 36,
+    "dims": [
+      61,
+      56,
+      86
+    ]
+  },
+  "rabbit": {
+    "from": 36,
+    "dims": [
+      38,
+      60,
+      102
+    ]
+  },
+  "owl": {
+    "from": 36,
+    "dims": [
+      59,
+      46,
+      75
+    ]
+  },
+  "penguin": {
+    "from": 35,
+    "dims": [
+      61,
+      46,
+      72
+    ]
+  },
+  "turtle": {
+    "from": 36,
+    "dims": [
+      78,
+      106,
+      36
+    ]
+  },
+  "octopus": {
+    "from": 37,
+    "dims": [
+      94,
+      94,
+      69
+    ]
+  },
+  "cactus": {
+    "from": 38,
+    "dims": [
+      67,
+      60,
+      99
+    ]
+  },
+  "mushroom": {
+    "from": 38,
+    "dims": [
+      76,
+      76,
+      72
+    ]
+  },
+  "elephant": {
+    "from": 36,
+    "dims": [
+      70,
+      102,
+      61
+    ]
+  },
+  "hedgehog": {
+    "from": 35,
+    "dims": [
+      61,
+      82,
+      47
+    ]
+  },
+  "menorah": {
+    "from": 62,
+    "dims": [
+      199,
+      62,
+      143
+    ]
+  },
+  "mezuzah": {
+    "from": 44,
+    "dims": [
+      24,
+      14,
+      132
+    ]
+  },
+  "heartbox": {
+    "from": 41,
+    "dims": [
+      200,
+      82,
+      34
+    ]
+  },
+  "trophy": {
+    "from": 44,
+    "dims": [
+      102,
+      70,
+      99
+    ]
+  },
+  "ringdish": {
+    "from": 28,
+    "dims": [
+      108,
+      108,
+      56
+    ]
+  },
+  "ornament": {
+    "from": 31,
+    "dims": [
+      73,
+      94,
+      6
+    ]
+  },
+  "photoframe": {
+    "from": 60,
+    "dims": [
+      128,
+      81,
+      175
+    ]
+  },
+  "keychain": {
+    "from": 31,
+    "dims": [
+      46,
+      60,
+      4
+    ]
+  },
+  "bitholder": {
+    "from": 48,
+    "dims": [
+      108,
+      58,
+      34
+    ]
+  },
+  "drillstand": {
+    "from": 55,
+    "dims": [
+      126,
+      60,
+      48
+    ]
+  },
+  "screwdriverrack": {
+    "from": 47,
+    "dims": [
+      196,
+      44,
+      40
+    ]
+  },
+  "hexkeys": {
+    "from": 33,
+    "dims": [
+      112,
+      26,
+      30
+    ]
+  },
+  "batterybox": {
+    "from": 55,
+    "dims": [
+      112,
+      66,
+      34
+    ]
+  },
+  "screwtray": {
+    "from": 33,
+    "dims": [
+      141,
+      146,
+      22
+    ]
+  },
+  "pegboard": {
+    "from": 28,
+    "dims": [
+      161,
+      103,
+      6
+    ]
+  },
+  "square": {
+    "from": 32,
+    "dims": [
+      116,
+      112,
+      16
+    ]
+  },
+  "drillguide": {
+    "from": 38,
+    "dims": [
+      120,
+      34,
+      30
+    ]
+  },
+  "centerfinder": {
+    "from": 23,
+    "dims": [
+      107,
+      103,
+      18
+    ]
+  },
+  "radiusgauge": {
+    "from": 31,
+    "dims": [
+      114,
+      132,
+      3
+    ]
+  },
+  "wrench": {
+    "from": 24,
+    "dims": [
+      36,
+      153,
+      7
+    ]
+  },
+  "gclamp": {
+    "from": 56,
+    "dims": [
+      84,
+      23,
+      124
+    ]
+  },
+  "mallet": {
+    "from": 56,
+    "dims": [
+      84,
+      52,
+      176
+    ]
+  },
+  "sandingblock": {
+    "from": 44,
+    "dims": [
+      118,
+      66,
+      46
+    ]
+  },
+  "scraper": {
+    "from": 24,
+    "dims": [
+      84,
+      133,
+      7
+    ]
+  },
+  "plumbbob": {
+    "from": 27,
+    "dims": [
+      34,
+      34,
+      95
+    ]
+  },
+  "twistvase": {
+    "from": 40,
+    "dims": [
+      78,
+      74,
+      150
+    ]
+  },
+  "shelflet": {
+    "from": 42,
+    "dims": [
+      150,
+      84,
+      70
+    ]
+  },
+  "incense": {
+    "from": 24,
+    "dims": [
+      159,
+      40,
+      15
+    ]
+  },
+  "remotes": {
+    "from": 70,
+    "dims": [
+      150,
+      84,
+      84
+    ]
+  },
+  "sponge": {
+    "from": 30,
+    "dims": [
+      112,
+      56,
+      40
+    ]
+  },
+  "cutterdavid": {
+    "from": 23,
+    "dims": [
+      68,
+      77,
+      17
+    ]
+  },
+  "cutterflower": {
+    "from": 23,
+    "dims": [
+      78,
+      72,
+      17
+    ]
+  },
+  "pastameter": {
+    "from": 26,
+    "dims": [
+      157,
+      54,
+      5
+    ]
+  },
+  "chopsticks": {
+    "from": 25,
+    "dims": [
+      124,
+      54,
+      14
+    ]
+  },
+  "hosehook": {
+    "from": 53,
+    "dims": [
+      129,
+      84,
+      130
+    ]
+  },
+  "potfeet": {
+    "from": 27,
+    "dims": [
+      120,
+      46,
+      28
+    ]
+  },
+  "trellis": {
+    "from": 23,
+    "dims": [
+      90,
+      227,
+      5
+    ]
+  },
+  "usbholder": {
+    "from": 46,
+    "dims": [
+      120,
+      52,
+      32
+    ]
+  },
+  "cablespool": {
+    "from": 26,
+    "dims": [
+      63,
+      64,
+      26
+    ]
+  },
+  "letters": {
+    "from": 59,
+    "dims": [
+      176,
+      92,
+      123
+    ]
+  },
+  "clips": {
+    "from": 40,
+    "dims": [
+      94,
+      94,
+      52
+    ]
+  },
+  "tubetee": {
+    "from": 32,
+    "dims": [
+      74,
+      52,
+      29
+    ]
+  },
+  "tubeelbow": {
+    "from": 29,
+    "dims": [
+      53,
+      53,
+      29
+    ]
+  },
+  "coupler": {
+    "from": 27,
+    "dims": [
+      30,
+      30,
+      34
+    ]
+  },
+  "ventgrille": {
+    "from": 32,
+    "dims": [
+      130,
+      130,
+      16
+    ]
+  },
+  "bearing": {
+    "from": 45,
+    "dims": [
+      78,
+      78,
+      18
+    ]
+  },
+  "train": {
+    "from": 37,
+    "dims": [
+      40,
+      94,
+      56
+    ]
+  },
+  "plane": {
+    "from": 35,
+    "dims": [
+      132,
+      106,
+      45
+    ]
+  },
+  "boat": {
+    "from": 34,
+    "dims": [
+      36,
+      103,
+      60
+    ]
+  },
+  "yoyo": {
+    "from": 40,
+    "dims": [
+      56,
+      56,
+      39
+    ]
+  },
+  "domino": {
+    "from": 38,
+    "dims": [
+      111,
+      102,
+      7
+    ]
+  },
+  "bear": {
+    "from": 36,
+    "dims": [
+      56,
+      55,
+      81
+    ]
+  },
+  "duck": {
+    "from": 35,
+    "dims": [
+      53,
+      83,
+      63
+    ]
+  },
+  "snail": {
+    "from": 34,
+    "dims": [
+      28,
+      99,
+      62
+    ]
+  },
+  "robot": {
+    "from": 37,
+    "dims": [
+      59,
+      31,
+      95
+    ]
+  },
+  "ghost": {
+    "from": 35,
+    "dims": [
+      70,
+      54,
+      71
+    ]
+  },
+  "snowman": {
+    "from": 37,
+    "dims": [
+      48,
+      49,
+      98
+    ]
+  },
+  "fish": {
+    "from": 34,
+    "dims": [
+      42,
+      86,
+      61
+    ]
+  },
+  "hamsa": {
+    "from": 31,
+    "dims": [
+      80,
+      99,
+      5
+    ]
+  },
+  "pomegranate": {
+    "from": 37,
+    "dims": [
+      70,
+      66,
+      77
+    ]
+  },
+  "bookmark": {
+    "from": 31,
+    "dims": [
+      30,
+      120,
+      2
+    ]
+  },
+  "caketopper": {
+    "from": 22,
+    "dims": [
+      92,
+      120,
+      4
+    ]
+  },
+  "giftbox": {
+    "from": 45,
+    "dims": [
+      155,
+      72,
+      60
+    ]
   }
 }

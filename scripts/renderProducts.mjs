@@ -18,11 +18,16 @@ mkdirSync(out, { recursive: true });
 const server = await createServer({ server: { port: 5199 }, logLevel: "error" });
 await server.listen();
 const browser = await chromium.launch({ args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"] });
-const page = await browser.newPage();
-page.on("pageerror", (e) => console.error("page error:", e.message));
-page.on("console", (m) => m.type() === "error" && console.error("console:", m.text()));
-await page.route("**/blank", (r) => r.fulfill({ contentType: "text/html", body: "<html></html>" }));
-await page.goto("http://localhost:5199/blank");
+const { PRODUCTS } = await server.ssrLoadModule("/src/data/products.ts");
+const ids = PRODUCTS.map((p) => p.id).filter((id) => !only.length || only.includes(id));
+
+async function batch(only) {
+  if (!only.length) return 0;
+  const page = await browser.newPage();
+  page.on("pageerror", (e) => console.error("page error:", e.message));
+  page.on("console", (m) => m.type() === "error" && console.error("console:", m.text()));
+  await page.route("**/blank", (r) => r.fulfill({ contentType: "text/html", body: "<html></html>" }));
+  await page.goto("http://localhost:5199/blank");
 const shots = await page.evaluate(async (only) => {
   const { PRODUCTS } = await import("/src/data/products.ts");
   const { analyzeModel, parseModel } = await import("/src/engine/geometry.ts");
@@ -40,7 +45,11 @@ const shots = await page.evaluate(async (only) => {
   return result;
 }, only);
 for (const [id, url] of shots) writeFileSync(new URL(`${id}.webp`, out), Buffer.from(url.split(",")[1], "base64"));
-console.log(`${shots.length} renders`);
+return shots.length;
+}
+const lanes = 4;
+const done = await Promise.all(Array.from({ length: lanes }, (_, k) => batch(ids.filter((_id, i) => i % lanes === k))));
+console.log(`${done.reduce((a, b) => a + b, 0)} renders`);
 await browser.close();
 await server.close();
 process.exit(0);

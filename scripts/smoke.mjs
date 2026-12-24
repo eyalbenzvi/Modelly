@@ -106,7 +106,61 @@ const stages = [
     scenario("broken file", async ({ page, go }) => {
       await go("/upload");
       await page.setInputFiles("input[type=file]", { name: "bad.stl", mimeType: "model/stl", buffer: Buffer.from("not a mesh") });
-      check("a broken file explains itself", (await page.locator("[role=alert]").innerText()).length > 5);
+      await page.waitForSelector("[role=alert]");
+      check("a broken file explains itself", (await page.locator("[role=alert] li").count()) > 0);
+      await page.setInputFiles("input[type=file]", { name: "part.step", mimeType: "application/octet-stream", buffer: Buffer.from("ISO-10303") });
+      await page.waitForFunction(() => document.querySelector("[role=alert]")?.textContent.includes("STEP"));
+      check("a CAD file is told how to export", true);
+    }),
+    scenario("checkup", async ({ page, go, total }) => {
+      const put = async (name, k) => {
+        await go("/upload");
+        const text = V.map((v) => `v ${v.map((n, i) => (n / 20) * k[i]).join(" ")}`).join("\n") + "\n" + T.map((t) => `f ${t.map((i) => i + 1).join(" ")}`).join("\n");
+        await page.setInputFiles("input[type=file]", { name, mimeType: "application/octet-stream", buffer: Buffer.from(text) });
+        await page.waitForSelector(".checkup");
+      };
+      const buy = page.locator(".buy .big");
+      await put("tiny.obj", [2, 2, 2]);
+      check("unknown units block the order", await buy.isDisabled());
+      await page.locator(".fix").first().click();
+      await page.waitForSelector(".checkup.ok");
+      check("choosing a size unblocks it", await buy.isEnabled());
+      await page.click(".toast button");
+      await page.waitForSelector(".checkup.stop");
+      check("the size choice can be undone", await buy.isDisabled());
+      await put("thin.obj", [60, 60, 0.3]);
+      check("walls too thin block the order", await buy.isDisabled());
+      await page.click("text=להראות לי איפה");
+      check("the thin walls are marked", await page.locator(".stage-mark").isVisible());
+      const offered = Number((await page.locator(".fix .num").first().innerText()).replace(/[^\d.]/g, ""));
+      await page.locator(".fix").first().click();
+      await page.waitForSelector(".issue.stop", { state: "detached" });
+      check("the first fix solves it at the price shown", (await buy.isEnabled()) && Math.abs((await total()) - offered) < 0.06, `${offered} vs ${await total()}`);
+      await put("fragile.obj", [60, 60, 0.6]);
+      check("a warning does not block", await buy.isEnabled());
+      await page.locator(".fix.keep").click();
+      check("a warning can be accepted", (await page.locator(".checkup.ok").count()) === 1);
+    }),
+    scenario("catalogue", async ({ page, go }) => {
+      await go("/catalog");
+      await page.locator("input[type=search]").pressSequentially("מעמד מקדחים", { delay: 15 });
+      check("fast typing keeps every letter", (await page.inputValue("input[type=search]")) === "מעמד מקדחים");
+      await wait(500);
+      check("and survives the address update", (await page.inputValue("input[type=search]")) === "מעמד מקדחים");
+      check("search finds the drill stand", (await page.locator('.card[href="#/studio/drillstand"]').count()) === 1);
+      await page.fill("input[type=search]", "קרוקודיל");
+      await page.waitForSelector(".none");
+      check("an empty search says so", (await page.locator(".card").count()) === 0);
+      await page.click("text=לנקות את החיפוש");
+      await page.locator(".filters button", { hasText: "כלי עבודה" }).click();
+      await page.waitForURL(/cat=tools/);
+      await wait(200);
+      check("tools category is stocked", (await page.locator(".card").count()) >= 17);
+      await page.selectOption("select", "cheap");
+      await page.waitForURL(/sort=cheap/);
+      await wait(200);
+      const prices = (await page.locator(".card-foot > span:first-child").allInnerTexts()).map((t) => Number(t.replace(/[^\d]/g, "")));
+      check("sorting by price works", prices.every((p, i) => !i || p >= prices[i - 1]), prices.join());
     }),
   ]),
   () => Promise.all([
@@ -202,7 +256,7 @@ const stages = [
       check("order is listed", (await page.locator(`.orders a[href="#/orders/${id}"]`).count()) === 1);
     }, { reducedMotion: "reduce" }),
     scenario("phone", async ({ page, go }) => {
-      for (const path of ["/", "/catalog", "/studio/dino", "/upload", "/cart", "/orders"]) {
+      for (const path of ["/", "/catalog", "/catalog?cat=tools", "/studio/dino", "/upload", "/cart", "/orders"]) {
         await go(path);
         await wait(700);
         const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);

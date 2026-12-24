@@ -21,7 +21,7 @@ function likeA(mm: number): string {
   return steps.find(([max]) => mm <= max)?.[1] ?? "גדול יותר מדף A4";
 }
 
-export function SimplePanel({ source, stats, config, q, findings, setScale, maxScale }: PanelProps) {
+export function SimplePanel({ source, stats, config, q, setScale, maxScale }: PanelProps) {
   const { purpose, patch, setMode } = useStudio();
   const wanted = useStudio((s) => s.wanted[source]);
   const product = productById(source);
@@ -30,7 +30,6 @@ export function SimplePanel({ source, stats, config, q, findings, setScale, maxS
   const d = q.estimate.dims;
   const sizes = product?.sizes ?? { s: 0.6, m: 1, l: 1.5 };
   const size = (["s", "m", "l"] as const).find((k) => Math.abs(Math.min(sizes[k], maxScale) - config.scale) < 0.004) ?? null;
-  const notes = findings.filter((f) => f.plain && f.level !== "stop");
   const material = MATERIALS[config.material];
   const minS = Math.min(0.3, sizes.s);
   const maxS = Math.max(sizes.l, Math.min(maxScale, sizes.l * 1.35));
@@ -103,7 +102,6 @@ export function SimplePanel({ source, stats, config, q, findings, setScale, maxS
         <ul>
           {reading.get.map((g) => <li key={g}><Icon name="check" size={18} /> {g}</li>)}
           {reading.mind && <li className="warn"><Icon name="warn" size={18} /> {reading.mind}</li>}
-          {notes.map((n) => <li key={n.id} className={n.level}><Icon name={n.level === "warn" ? "warn" : "check"} size={18} /> {n.plain}</li>)}
         </ul>
       </section>
     </div>

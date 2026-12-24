@@ -130,17 +130,33 @@ interface Props {
   printPose: boolean;
   progress: number;
   overhang: boolean;
+  /** Problem areas to paint red; the body turns neutral so they stand out. */
+  mark: "walls" | "mesh" | null;
+  minWall: number;
   compare: boolean;
   yaw: number;
   onHeight?: (mm: number) => void;
 }
 
-function Scene({ source, model, config, printPose, progress, overhang, compare, yaw, onHeight }: Props) {
+function Scene({ source, model, config, printPose, progress, overhang, mark, minWall, compare, yaw, onHeight }: Props) {
   const { invalidate } = useThree();
   const body = useMemo(() => new PrintBody(model.mesh, model.accent), [model]);
   useEffect(() => () => body.dispose(), [body]);
   const rotation = printPose ? model.stats.orientations[config.orientation].rotation : null;
-  useMemo(() => body.update({ config, rotation, progress, overhang }), [body, config, rotation, progress, overhang]);
+  const look = useMemo(() => (mark ? { ...config, color: "chalk", accent: null } : config), [config, mark]);
+  useMemo(() => body.update({ config: look, rotation, progress, overhang }), [body, look, rotation, progress, overhang]);
+  useMemo(() => {
+    const m = model.marks;
+    if (!mark || !m) return body.setMarks(null, null);
+    if (mark === "mesh") return body.setMarks(null, m.openEdges);
+    const { positions, indices } = model.mesh;
+    const out: number[] = [];
+    m.thickness.forEach((t, i) => {
+      if (!(t * config.scale < minWall)) return;
+      for (let k = 0; k < 3; k++) out.push(...positions.subarray(indices[i * 3 + k] * 3, indices[i * 3 + k] * 3 + 3));
+    });
+    body.setMarks(new Float32Array(out), null);
+  }, [body, model, mark, minWall, config.scale]);
   useLayoutEffect(() => invalidate());
 
   const s = body.size;

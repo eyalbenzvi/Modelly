@@ -2,17 +2,18 @@ import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } fro
 import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { productById } from "../data/products";
 import type { PrintConfig } from "../data/types";
-import { canOrder, diagnose } from "../engine/diagnostics";
-import { convertUnits } from "../engine/models";
+import { MATERIALS } from "../data/materials";
+import { canOrder, diagnose, type Mark } from "../engine/diagnostics";
 import { addWorkdays, nextTier, quote } from "../engine/pricing";
 import { decodeConfig, encodeConfig, quoteDocument } from "../engine/share";
 import { useShop } from "../state/shop";
 import { nameOf, useStudio } from "../state/studio";
 import { formatDate, Icon, Money, money, Num, Segments, Slider, toast, useReducedMotion, useTitle } from "../ui/bits";
-import { useImport } from "../ui/Dropzone";
+import { ImportFailure, useImport } from "../ui/Dropzone";
 import { Boundary } from "../ui/Boundary";
 import { renderUrl } from "../ui/Thumb";
 import { useModel } from "../ui/useModel";
+import { Checkup } from "./studio/Checkup";
 import { ProPanel } from "./studio/ProPanel";
 import { SimplePanel } from "./studio/SimplePanel";
 
@@ -29,6 +30,7 @@ function StudioFor({ source }: { source: string }) {
   const [params, setParams] = useSearchParams();
   const { mode, setMode, ensure, replace, patch } = useStudio();
   const config = useStudio((s) => s.configs[source]);
+  const accepted = useStudio((s) => s.accepted[source]);
   const add = useShop((s) => s.add);
   const navigate = useNavigate();
   const drop = useImport();
@@ -40,6 +42,7 @@ function StudioFor({ source }: { source: string }) {
   const [progress, setProgress] = useState(1);
   const [playing, setPlaying] = useState(false);
   const [overhang, setOverhang] = useState(false);
+  const [mark, setMark] = useState<Mark | null>(null);
   const [compare, setCompare] = useState(false);
   const [priceOpen, setPriceOpen] = useState(false);
 
@@ -77,7 +80,9 @@ function StudioFor({ source }: { source: string }) {
   }, [playing, progress]);
 
   const q = useMemo(() => (model && config ? quote(model.stats, config) : null), [model, config]);
-  const findings = useMemo(() => (model && config && q ? diagnose(model.stats, config, q.estimate) : []), [model, config, q]);
+  const findings = useMemo(() => (model && config && q ? diagnose(model.stats, config, q.estimate, { catalogue: !!product, accepted }) : []), [model, config, q, product, accepted]);
+  // The mark goes away with the problem it points at.
+  const marked = mark && findings.some((f) => f.mark === mark && f.level !== "ok") ? mark : null;
   const pro = mode === "pro";
 
   const maxScale = q ? Math.min(q.estimate.maxScale, Math.max(3, q.estimate.maxScale * 0.6)) : 1;
@@ -121,12 +126,18 @@ function StudioFor({ source }: { source: string }) {
               <Suspense fallback={<StageWait source={product ? source : null} />}>
                 <Studio3D
                   source={source} model={model} config={config} printPose={pro} progress={progress}
-                  overhang={pro && overhang} compare={compare} yaw={-(product?.yaw ?? 0.6)} onHeight={onHeight}
+                  overhang={marked === "overhang" || (pro && overhang)} mark={marked === "overhang" ? null : marked} minWall={MATERIALS[config.material].minWall} compare={compare} yaw={-(product?.yaw ?? 0.6)} onHeight={onHeight}
                 />
               </Suspense>
             </Boundary>
           ) : <StageWait source={product ? source : null} />}
         </div>
+        {marked && (
+          <p className="stage-mark" role="status">
+            <i /> {marked === "walls" ? "באדום: הדפנות הדקות מדי" : marked === "mesh" ? "באדום: הקצוות שנשארו פתוחים" : "מסומן: אזורים שתלויים באוויר"}
+            <button type="button" className="text-link" onClick={() => setMark(null)}>להסתיר</button>
+          </p>
+        )}
         <div className="stage-tools">
           <button
             type="button" className="icon-btn" aria-label={playing ? "עצירה" : "לראות איך זה מודפס"}
@@ -165,11 +176,12 @@ function StudioFor({ source }: { source: string }) {
           />
         </div>
 
-        {model?.stats.unitHint && (
-          <div className="notice">
-            <p>המודל יצא קטן מאוד (<Num>{model.stats.unitHint.largestMm.toFixed(2)} mm</Num>). נראה שצויר ב{model.stats.unitHint.label}.</p>
-            <button type="button" className="btn small" onClick={async () => { await convertUnits(source, name, model.stats.unitHint!.factor); setVersion((v) => v + 1); }}>להמיר</button>
-          </div>
+        {drop.error && <ImportFailure failure={drop.error} onClose={drop.clear} />}
+        {ready && (
+          <Checkup
+            source={source} name={name} model={model} config={config} findings={findings} total={q.total} product={!!product}
+            mark={marked} onMark={setMark} onModel={() => setVersion((v) => v + 1)}
+          />
         )}
 
         {ready ? (
@@ -195,7 +207,7 @@ function StudioFor({ source }: { source: string }) {
               )}
             </div>
           )}
-          {stopper && <p className="buy-stop"><Icon name="stop" size={18} /> {stopper.plain ?? stopper.title}</p>}
+          {stopper && <p className="buy-stop"><Icon name="stop" size={18} /> {stopper.title}{stopper.title.endsWith("?") ? "" : "."} <button type="button" className="text-link" onClick={() => document.getElementById("checkup")?.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" })}>לפתרונות</button></p>}
           <div className="buy-row">
             <button type="button" className="buy-price" aria-expanded={priceOpen} aria-controls="price-lines" onClick={() => setPriceOpen(!priceOpen)}>
               <span className="buy-total" aria-live="polite">{q ? <Money value={q.total} /> : <Num>₪ ...</Num>}</span>

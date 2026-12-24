@@ -78,6 +78,12 @@ export async function importFile(file: File): Promise<{ source: string; name: st
   return { source, name, model };
 }
 
+/** Put back an earlier version of a model, for "undo". */
+export async function restoreModel(source: string, name: string, model: LoadedModel): Promise<void> {
+  cache.set(source, Promise.resolve(model));
+  if (source.startsWith("u-")) await putUpload({ id: source, name, model });
+}
+
 export async function convertUnits(source: string, name: string, factor: number): Promise<LoadedModel> {
   const model = await run({ kind: "rescale", model: await loadModel(source), factor });
   cache.set(source, Promise.resolve(model));
