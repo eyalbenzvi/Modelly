@@ -1,0 +1,5 @@
+*.local
+.DS_Store
+cook/
+dist
+node_modules
